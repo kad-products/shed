@@ -14,7 +14,10 @@ export default defineConfig({
 			'/guides/': [
 				{
 					text: 'Guides',
-					items: [{ text: 'Error Classes', link: '/guides/errors' }],
+					items: [
+						{ text: 'Error Classes', link: '/guides/errors' },
+						{ text: 'Logging', link: '/guides/logging' },
+					],
 				},
 			],
 			'/api/': [
@@ -22,7 +25,8 @@ export default defineConfig({
 					text: 'API Reference',
 					items: [
 						{ text: 'Overview', link: '/api/' },
-						{ text: 'errors', link: '/api/globals' },
+						{ text: 'errors', link: '/api/errors' },
+						{ text: 'logger', link: '/api/logger' },
 					],
 				},
 			],

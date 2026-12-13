@@ -14,6 +14,9 @@ export default defineConfig({
 				'src/errors/**': {
 					branches: 100,
 				},
+				'src/logger/**': {
+					branches: 75,
+				},
 			},
 		},
 	},

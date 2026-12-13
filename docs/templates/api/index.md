@@ -4,4 +4,5 @@
 
 | Module                    | Description                                                              |
 | ------------------------- | ------------------------------------------------------------------------ |
-| [errors](/api/globals)    | Shared error types with HTTP status codes                                |
+| [errors](/api/errors)     | Shared error types with HTTP status codes                                |
+| [logger](/api/logger)     | Structured logging utilities for every Cloudflare runtime context        |

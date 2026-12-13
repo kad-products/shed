@@ -3,8 +3,9 @@ import { defineConfig } from 'tsup';
 export default defineConfig({
 	entry: {
 		errors: 'src/errors/index.ts',
+		logger: 'src/logger/index.ts',
+		'logger-client': 'src/logger/client.ts',
 		'rwsdk-server': 'src/rwsdk/server/index.ts',
-		'rwsdk-client': 'src/rwsdk/client/index.ts',
 	},
 	format: ['esm'],
 	dts: true,
