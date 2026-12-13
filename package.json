@@ -21,6 +21,10 @@
 			"import": "./dist/logger-client.js",
 			"types": "./dist/logger-client.d.ts"
 		},
+		"./middleware": {
+			"import": "./dist/middleware.js",
+			"types": "./dist/middleware.d.ts"
+		},
 		"./response": {
 			"import": "./dist/response.js",
 			"types": "./dist/response.d.ts"

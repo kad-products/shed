@@ -20,6 +20,9 @@ export default defineConfig({
 				'src/logger/**': {
 					branches: 75,
 				},
+				'src/middleware/**': {
+					branches: 100,
+				},
 				'src/response/**': {
 					branches: 100,
 				},
