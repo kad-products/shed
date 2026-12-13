@@ -48,7 +48,31 @@ type Session = {
 
 The base session stores a `sessionId`, an optional `userId`, and a `lastAccessedAt` timestamp. The DO updates `lastAccessedAt` on every read and enforces `SESSION_TIMEOUT_SECONDS`.
 
-## Loading a session
+## Middleware
+
+`sessionMiddleware` loads the session on every request and attaches it to `ctx.session`. Add it to your `defineApp` chain after the logger:
+
+```ts
+import { sessionMiddleware } from '@kad-products/shed/middleware';
+
+export default defineApp([loggerMiddleware, sessionMiddleware, ...routes]);
+```
+
+Augment `DefaultAppContext` so `ctx.session` is typed everywhere:
+
+```ts
+import type { Session } from '@kad-products/shed/browser-sessions';
+
+declare module 'rwsdk/worker' {
+	interface DefaultAppContext {
+		session: Session | null;
+	}
+}
+```
+
+On any error (invalid cookie, expired session, DO failure), `ctx.session` is set to `null` and the middleware continues — it never throws.
+
+## Loading a session manually
 
 ```ts
 import { loadSessionFromRequest } from '@kad-products/shed/browser-sessions';
