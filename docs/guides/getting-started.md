@@ -54,16 +54,25 @@ export default defineApp([
 
 ## Adding a request logger
 
-Create a logger in your app's context middleware and attach it to `ctx`:
+`createLoggerMiddleware` returns a middleware that creates a per-request logger and attaches it to `ctx.logger`. It takes a callback to determine `isDev` from your env:
 
 ```ts
-// src/middleware/logger.ts
-import { createRequestLogger } from '@kad-products/shed/logger';
-import type { AppContext } from '../types';
+// src/worker.ts
+import { createLoggerMiddleware } from '@kad-products/shed/middleware';
 
-export function loggerMiddleware({ request, ctx }: { request: Request; ctx: AppContext }) {
-	const isDev = ctx.env.ENVIRONMENT !== 'production';
-	ctx.logger = createRequestLogger(request, isDev);
+const loggerMiddleware = createLoggerMiddleware(import.meta.env.DEV);
+```
+
+For TypeScript to know that `ctx.logger` exists everywhere, augment `DefaultAppContext` once in your app:
+
+```ts
+// src/types.ts
+import type { Logger } from '@kad-products/shed/logger';
+
+declare module 'rwsdk/worker' {
+	interface DefaultAppContext {
+		logger: Logger;
+	}
 }
 ```
 
