@@ -1,0 +1,12 @@
+{
+	"$schema": "https://typedoc.org/schema.json",
+	"plugin": ["typedoc-plugin-markdown"],
+	"entryPoints": ["src/errors/index.ts"],
+	"entryPointStrategy": "resolve",
+	"out": "docs/api",
+	"entryFileName": "index",
+	"outputFileStrategy": "modules",
+	"tsconfig": "./tsconfig.json",
+	"readme": "./docs/templates/api/index.md",
+	"githubPages": false
+}
