@@ -26,12 +26,12 @@ pnpm link /path/to/shed
 
 pnpm resolves the symlink through the `exports` map, so imports like `@kad-products/shed/rwsdk/server` will hit the live `dist/` output. Because `pnpm dev` is rebuilding on save, changes show up on the next reload/restart of the consuming project — no re-link needed.
 
-To unlink when you're done:
+To remove and re-install when you're done (annoyingly `pnpm unlink` only works for globally linked packages).
 
 ```sh
-pnpm unlink @kad-products/shed
+pnpm remove @kad-products/shed
 # then reinstall to restore the published version
-pnpm install
+pnpm add @kad-products/shed
 ```
 
 > **Note:** `pnpm link` requires the `dist/` folder to exist. Run `pnpm build` at least once before linking if you haven't started `pnpm dev` yet.
