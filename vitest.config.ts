@@ -17,6 +17,9 @@ export default defineConfig({
 				'src/logger/**': {
 					branches: 75,
 				},
+				'src/utils/**': {
+					branches: 100,
+				},
 			},
 		},
 	},

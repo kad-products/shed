@@ -17,6 +17,10 @@
 			"import": "./dist/logger-client.js",
 			"types": "./dist/logger-client.d.ts"
 		},
+		"./utils": {
+			"import": "./dist/utils.js",
+			"types": "./dist/utils.d.ts"
+		},
 		"./rwsdk/server": {
 			"import": "./dist/rwsdk-server.js",
 			"types": "./dist/rwsdk-server.d.ts"

@@ -4,6 +4,7 @@ export default defineConfig({
 	entry: {
 		errors: 'src/errors/index.ts',
 		logger: 'src/logger/index.ts',
+		utils: 'src/utils/index.ts',
 		'logger-client': 'src/logger/client.ts',
 		'rwsdk-server': 'src/rwsdk/server/index.ts',
 	},

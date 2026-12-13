@@ -6,3 +6,4 @@
 | ------------------------- | ------------------------------------------------------------------------ |
 | [errors](/api/errors)     | Shared error types with HTTP status codes                                |
 | [logger](/api/logger)     | Structured logging utilities for every Cloudflare runtime context        |
+| [utils](/api/utils)       | Small utilities: UUID validation and error flattening                    |

@@ -27,6 +27,7 @@ export default defineConfig({
 						{ text: 'Overview', link: '/api/' },
 						{ text: 'errors', link: '/api/errors' },
 						{ text: 'logger', link: '/api/logger' },
+						{ text: 'utils', link: '/api/utils' },
 					],
 				},
 			],
