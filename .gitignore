@@ -11,3 +11,6 @@ docs/.vitepress/cache
 
 # TypeDoc generated API markdown
 docs/api
+
+# OpenTofu local state
+.terraform/
