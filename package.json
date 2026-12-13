@@ -66,8 +66,7 @@
 	"dependencies": {
 		"chalk": "^6.0.0",
 		"chalk-template": "^1.1.2",
-		"cookie": "^2.0.2",
-		"rwsdk": "^1.7.4"
+		"cookie": "^2.0.2"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.5",
