@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { KADStepError } from '../classes';
+import { StepError } from '../../../errors';
 import { createRequestLogger } from './logger';
 
 const mockEnv = vi.hoisted(() => ({ LOG_LEVEL: 'debug', LOG_LEVEL_TASK_OVERRIDE: '' }));
@@ -239,7 +239,7 @@ describe('KADLogger', () => {
 		it('includes Rz-specific error fields beyond message and stack', () => {
 			const request = new Request('https://example.com/');
 			const logger = createRequestLogger(request);
-			const err = new KADStepError(400, 'Bad request', 'Invalid JSON body', false);
+			const err = new StepError(400, 'Bad request', 'Invalid JSON body', false);
 			logger.error('step failed', { error: err });
 			const entry = lastOutput();
 			const serializedError = entry.error as Record<string, unknown>;

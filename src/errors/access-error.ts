@@ -1,9 +1,9 @@
-export class KADAccessError extends Error {
+export class AccessError extends Error {
 	constructor(
 		public code: number,
 		message: string,
 	) {
 		super(message);
-		this.name = 'KADAccessError';
+		this.name = 'AccessError';
 	}
 }

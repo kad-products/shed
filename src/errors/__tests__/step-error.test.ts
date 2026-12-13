@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { KADStepError } from '../kad-step-error';
+import { StepError } from '../step-error';
 
-describe('KADStepError', () => {
-	const base = new KADStepError(500, 'Something went wrong', 'Internal: db connection lost');
+describe('StepError', () => {
+	const base = new StepError(500, 'Something went wrong', 'Internal: db connection lost');
 
 	it('is an instance of Error', () => {
 		expect(base).toBeInstanceOf(Error);
 	});
 
-	it('has name KADStepError', () => {
-		expect(base.name).toBe('KADStepError');
+	it('has name StepError', () => {
+		expect(base.name).toBe('StepError');
 	});
 
 	it('stores code on the instance', () => {
@@ -33,13 +33,13 @@ describe('KADStepError', () => {
 	});
 
 	it('stores retryable when explicitly set to true', () => {
-		const err = new KADStepError(503, 'Try again', 'Upstream timeout', true);
+		const err = new StepError(503, 'Try again', 'Upstream timeout', true);
 		expect(err.retryable).toBe(true);
 	});
 
 	it('stores cause when provided', () => {
 		const cause = new Error('original');
-		const err = new KADStepError(500, 'Oops', 'details', false, cause);
+		const err = new StepError(500, 'Oops', 'details', false, cause);
 		expect(err.cause).toBe(cause);
 	});
 

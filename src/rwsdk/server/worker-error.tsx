@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:workers';
 import type { JSX } from 'react';
 import type { DefaultAppContext, RequestInfo } from 'rwsdk/worker';
-import { KADAccessError } from './classes';
+import { AccessError } from '../../errors';
 import RootErrorHandler from './components/RootErrorHandler';
 
 /**
@@ -43,7 +43,7 @@ export function handlePageError(error: unknown, { request }: RequestInfo<Default
 				: error instanceof Error
 					? error.message
 					: 'An unexpected error occurred';
-		const code = error instanceof KADAccessError ? error.code : 500;
+		const code = error instanceof AccessError ? error.code : 500;
 		return Response.json({ success: false, code, errors: { _form: [message] } }, { status: code });
 	}
 	return <RootErrorHandler error={error as Error} />;

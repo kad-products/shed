@@ -1,4 +1,4 @@
-export class KADStepError extends Error {
+export class StepError extends Error {
 	public devMessage: string;
 
 	constructor(
@@ -9,7 +9,7 @@ export class KADStepError extends Error {
 		cause?: unknown,
 	) {
 		super(devMessage, { cause });
-		this.name = 'KADStepError';
+		this.name = 'StepError';
 		this.devMessage = devMessage;
 	}
 }

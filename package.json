@@ -5,6 +5,10 @@
 	"sideEffects": false,
 	"type": "module",
 	"exports": {
+		"./errors": {
+			"import": "./dist/errors.js",
+			"types": "./dist/errors.d.ts"
+		},
 		"./rwsdk/server": {
 			"import": "./dist/rwsdk-server.js",
 			"types": "./dist/rwsdk-server.d.ts"
