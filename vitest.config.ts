@@ -11,6 +11,9 @@ export default defineConfig({
 			thresholds: {
 				branches: 30,
 				lines: 30,
+				'src/crypto/**': {
+					branches: 100,
+				},
 				'src/errors/**': {
 					branches: 100,
 				},

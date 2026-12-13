@@ -2,6 +2,7 @@ import { defineConfig } from 'tsup';
 
 export default defineConfig({
 	entry: {
+		crypto: 'src/crypto/index.ts',
 		errors: 'src/errors/index.ts',
 		logger: 'src/logger/index.ts',
 		utils: 'src/utils/index.ts',

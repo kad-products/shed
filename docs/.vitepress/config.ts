@@ -17,6 +17,7 @@ export default defineConfig({
 					items: [
 						{ text: 'Error Classes', link: '/guides/errors' },
 						{ text: 'Logging', link: '/guides/logging' },
+						{ text: 'Encryption', link: '/guides/crypto' },
 					],
 				},
 			],
@@ -25,6 +26,7 @@ export default defineConfig({
 					text: 'API Reference',
 					items: [
 						{ text: 'Overview', link: '/api/' },
+						{ text: 'crypto', link: '/api/crypto' },
 						{ text: 'errors', link: '/api/errors' },
 						{ text: 'logger', link: '/api/logger' },
 						{ text: 'utils', link: '/api/utils' },
