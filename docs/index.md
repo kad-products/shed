@@ -7,8 +7,8 @@ hero:
   tagline: Common server-side patterns for @kad-products applications — error classes, logging, middleware, and more.
   actions:
     - theme: brand
-      text: Guides
-      link: /guides/
+      text: Get Started
+      link: /guides/getting-started
     - theme: alt
       text: API Reference
       link: /api/

@@ -5,6 +5,10 @@
 	"sideEffects": false,
 	"type": "module",
 	"exports": {
+		"./browser-sessions": {
+			"import": "./dist/browser-sessions.js",
+			"types": "./dist/browser-sessions.d.ts"
+		},
 		"./crypto": {
 			"import": "./dist/crypto.js",
 			"types": "./dist/crypto.d.ts"
@@ -33,9 +37,9 @@
 			"import": "./dist/utils.js",
 			"types": "./dist/utils.d.ts"
 		},
-		"./rwsdk/server": {
-			"import": "./dist/rwsdk-server.js",
-			"types": "./dist/rwsdk-server.d.ts"
+		"./worker-error": {
+			"import": "./dist/worker-error.js",
+			"types": "./dist/worker-error.d.ts"
 		}
 	},
 	"files": [
@@ -62,6 +66,7 @@
 	"dependencies": {
 		"chalk": "^6.0.0",
 		"chalk-template": "^1.1.2",
+		"cookie": "^2.0.2",
 		"rwsdk": "^1.7.4"
 	},
 	"devDependencies": {

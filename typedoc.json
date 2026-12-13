@@ -2,12 +2,14 @@
 	"$schema": "https://typedoc.org/schema.json",
 	"plugin": ["typedoc-plugin-markdown"],
 	"entryPoints": [
+		"src/browser-sessions/index.ts",
 		"src/crypto/index.ts",
 		"src/errors/index.ts",
 		"src/logger/index.ts",
 		"src/middleware/index.ts",
 		"src/response/index.ts",
-		"src/utils/index.ts"
+		"src/utils/index.ts",
+		"src/worker-error/index.tsx"
 	],
 	"entryPointStrategy": "resolve",
 	"out": "docs/api",

@@ -197,6 +197,9 @@ importers:
       chalk-template:
         specifier: ^1.1.2
         version: 1.1.2
+      cookie:
+        specifier: ^2.0.2
+        version: 2.0.2
       rwsdk:
         specifier: ^1.7.4
         version: 1.7.4(@cloudflare/vite-plugin@1.59.0(@types/node@26.6.2)(vite@8.3.1(@types/node@26.6.2)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(wrangler@4.138.0(@cloudflare/workers-types@5.20260924.1)(@types/node@26.6.2)))(react-dom@19.3.0(react@18.3.1))(react-server-dom-webpack@19.3.0(react-dom@19.3.0(react@18.3.1))(react@18.3.1)(webpack@5.111.1(esbuild@0.27.7)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.4(@types/node@26.6.2))))(react@18.3.1)(supports-color@10.2.2)(typescript@5.9.3)(vite@8.3.1(@types/node@26.6.2)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))(wrangler@4.138.0(@cloudflare/workers-types@5.20260924.1)(@types/node@26.6.2))(yauzl@3.4.0)
@@ -2437,6 +2440,10 @@ packages:
   cookie@1.1.1:
     resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
     engines: {node: '>=18'}
+
+  cookie@2.0.2:
+    resolution: {integrity: sha512-SL0cVuEdETEp7pN0FuZb01toc3vnODEfVUCooxG1SJN0yIirh7JMb9X9bvfCFf0vzzbT68RdbKDHYTiWy7a7iw==}
+    engines: {node: '>=22'}
 
   copy-anything@4.1.5:
     resolution: {integrity: sha512-vePst2VLTSqPglW7Q98VwFpGiGpOHTyXIo81MO5VyLecA5zMbZw/P/V1vmwD1jksa2iJpn/YkDrJ3XhTfzUyhQ==}
@@ -5912,6 +5919,8 @@ snapshots:
 
   cookie@1.1.1: {}
 
+  cookie@2.0.2: {}
+
   copy-anything@4.1.5: {}
 
   cosmiconfig-typescript-loader@6.3.0(@types/node@26.6.2)(cosmiconfig@9.0.2(typescript@5.9.3))(typescript@5.9.3):
@@ -7752,7 +7761,7 @@ snapshots:
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
-      postcss: 8.5.28
+      postcss: 8.5.35
       rolldown: 1.2.10
       tinyglobby: 0.2.17
     optionalDependencies:
