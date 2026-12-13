@@ -67,7 +67,7 @@ describe('apiErrorResponse', () => {
 			]);
 			const res = apiErrorResponse(err, 'fallback', false);
 			const body = (await res.json()) as { errors: Record<string, string[]> };
-			expect(body.errors['email']).toEqual(['Email is required', 'Must be a valid email']);
+			expect(body.errors.email).toEqual(['Email is required', 'Must be a valid email']);
 		});
 
 		it('returns 400 regardless of verboseErrors flag', async () => {
