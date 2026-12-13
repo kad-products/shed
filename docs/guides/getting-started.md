@@ -37,10 +37,17 @@ import { routes } from './routes';
 
 export { BrowserSessionDurableObject };
 
-export default defineApp(
-	[botMiddleware, headersMiddleware, ...routes],
-	{ error: handlePageError },
-);
+export default defineApp([
+	botMiddleware,
+	headersMiddleware,
+	...otherMiddleware,
+	render(AppDocument, [
+		except<RequestInfo<DefaultAppContext>>(handlePageError),
+		route('/', Pages__home),
+		route('*', Pages__not_found),
+	]),
+]);
+
 ```
 
 `handlePageError` handles both page navigations (renders a fallback UI) and server action requests (returns a JSON error response the form layer can consume). `botMiddleware` suppresses React DevTools noise; `headersMiddleware` sets security headers on every response.

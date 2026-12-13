@@ -1,4 +1,4 @@
-export function headersMiddleware({ response, rw: { nonce } }: { response: Response; rw: { nonce: string } }): void {
+export function headersMiddleware({ response, rw: { nonce } }: { response: { headers: Headers }; rw: { nonce: string } }): void {
 	const cspClaims = {
 		'default-src': `'self'`,
 		'script-src': `'self' 'unsafe-eval' 'nonce-${nonce}' https://challenges.cloudflare.com`,
