@@ -1,7 +1,13 @@
 {
 	"$schema": "https://typedoc.org/schema.json",
 	"plugin": ["typedoc-plugin-markdown"],
-	"entryPoints": ["src/crypto/index.ts", "src/errors/index.ts", "src/logger/index.ts", "src/utils/index.ts"],
+	"entryPoints": [
+		"src/crypto/index.ts",
+		"src/errors/index.ts",
+		"src/logger/index.ts",
+		"src/response/index.ts",
+		"src/utils/index.ts"
+	],
 	"entryPointStrategy": "resolve",
 	"out": "docs/api",
 	"entryFileName": "index",
