@@ -1,0 +1,22 @@
+name: Deploy Docs
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy-docs:
+    uses: kad-products/platform/.github/workflows/deploy-pages.yaml@main
+    permissions:
+      contents: read
+      packages: read
+      pages: write
+      id-token: write
+    secrets: inherit
+    with:
+      build-command: pnpm docs:build
+      artifact-path: docs/.vitepress/dist

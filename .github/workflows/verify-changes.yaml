@@ -18,3 +18,15 @@ jobs:
       contents: read
       packages: read
     secrets: inherit
+
+  plan-github-setup:
+    uses: kad-products/platform/.github/workflows/plan-open-tofu.yaml@main
+    with:
+      app-name: ${{github.event.repository.name}}
+      state-type: github
+      state-name: setup
+      working-directory: infra/github
+    permissions:
+      contents: read
+      pull-requests: write
+    secrets: inherit  

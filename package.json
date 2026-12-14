@@ -5,13 +5,41 @@
 	"sideEffects": false,
 	"type": "module",
 	"exports": {
-		"./rwsdk/server": {
-			"import": "./dist/rwsdk-server.js",
-			"types": "./dist/rwsdk-server.d.ts"
+		"./browser-sessions": {
+			"import": "./dist/browser-sessions.js",
+			"types": "./dist/browser-sessions.d.ts"
 		},
-		"./rwsdk/client": {
-			"import": "./dist/rwsdk-client.js",
-			"types": "./dist/rwsdk-client.d.ts"
+		"./crypto": {
+			"import": "./dist/crypto.js",
+			"types": "./dist/crypto.d.ts"
+		},
+		"./errors": {
+			"import": "./dist/errors.js",
+			"types": "./dist/errors.d.ts"
+		},
+		"./logger": {
+			"import": "./dist/logger.js",
+			"types": "./dist/logger.d.ts"
+		},
+		"./logger/client": {
+			"import": "./dist/logger-client.js",
+			"types": "./dist/logger-client.d.ts"
+		},
+		"./middleware": {
+			"import": "./dist/middleware.js",
+			"types": "./dist/middleware.d.ts"
+		},
+		"./response": {
+			"import": "./dist/response.js",
+			"types": "./dist/response.d.ts"
+		},
+		"./utils": {
+			"import": "./dist/utils.js",
+			"types": "./dist/utils.d.ts"
+		},
+		"./worker-error": {
+			"import": "./dist/worker-error.js",
+			"types": "./dist/worker-error.d.ts"
 		}
 	},
 	"files": [
@@ -24,6 +52,8 @@
 		"ci:lint": "pnpm types:check && pnpm biome:check && pnpm knip:check && pnpm prettier:check",
 		"ci:tests": "pnpm test:run && pnpm build",
 		"dev": "tsup --watch",
+		"docs:build": "typedoc && vitepress build docs",
+		"docs:dev": "typedoc && vitepress dev docs",
 		"knip:check": "knip",
 		"knip:fix": "knip --fix",
 		"prepare": "husky",
@@ -36,7 +66,7 @@
 	"dependencies": {
 		"chalk": "^6.0.0",
 		"chalk-template": "^1.1.2",
-		"rwsdk": "^1.7.4"
+		"cookie": "^2.0.2"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.5",
@@ -53,7 +83,10 @@
 		"prettier-plugin-packagejson": "^3.0.2",
 		"react": "^18.3.0",
 		"tsup": "^8.3.0",
+		"typedoc": "^0.28.0",
+		"typedoc-plugin-markdown": "^4.0.0",
 		"typescript": "^5.5.0",
+		"vitepress": "^1.0.0",
 		"vitest": "^5.0.1"
 	},
 	"peerDependencies": {
