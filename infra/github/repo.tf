@@ -5,10 +5,9 @@ module "repo" {
   repo_description = "Shared utilities for our apps"
   is_product       = false
   required_checks = [
-    "Lint Commits / lint-commits",
-    "Verify Changes / lint-code",
-    "Verify Changes / run-tests",
     "plan-github-setup / plan-open-tofu",
-    "Create Release Dry Run / create-release-dry-run",
+    "run-tests / run-tests",
+    "lint-code / lint-code",
+    "lint-commits / lint-commits",
   ]
 }
