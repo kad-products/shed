@@ -1,5 +1,5 @@
 module "repo" {
-  source = "github.com/arsdehnel/automation//open-tofu/modules/github-repo?ref=main"
+  source = "github.com/kad-products/platform//open-tofu/modules/github-repo?ref=v1.9.0"
 
   repo_name        = var.repo_name
   repo_description = "Shared utilities for RedwoodSDK apps"
