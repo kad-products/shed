@@ -6,7 +6,7 @@ on:
 
 jobs:
   deploy-github-config:
-    uses: arsdehnel/automation/.github/workflows/apply-open-tofu.yaml@main
+    uses: kad-products/platform/.github/workflows/apply-open-tofu.yaml@main
     with:
       app-name: ${{ github.event.repository.name }}
       state-type: github
