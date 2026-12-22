@@ -1,3 +1,9 @@
+## [1.1.1](https://github.com/kad-products/shed/compare/v1.1.0...v1.1.1) (2026-12-22)
+
+### Bug Fixes
+
+* cors middleware should have a simpler type definition ([4e9b180](https://github.com/kad-products/shed/commit/4e9b1806c2ad3c264c66460ff8d46e7a5012fcc3))
+
 ## [1.1.0](https://github.com/kad-products/shed/compare/v1.0.0...v1.1.0) (2026-12-14)
 
 ### Features
