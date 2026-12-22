@@ -7,8 +7,14 @@
  */
 export function createCorsMiddleware(
 	routes: Record<string, string[]>,
-): (requestInfo: { request: Request; response: Response }) => Response | undefined {
-	return function corsMiddleware({ request, response }: { request: Request; response: Response }): Response | undefined {
+): (requestInfo: { request: Request; response: { headers: Headers } }) => Response | undefined {
+	return function corsMiddleware({
+		request,
+		response,
+	}: {
+		request: Request;
+		response: { headers: Headers };
+	}): Response | undefined {
 		const originHeader = request.headers.get('Origin');
 		if (!originHeader) return;
 

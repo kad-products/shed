@@ -30,7 +30,7 @@ To remove and re-install when you're done (annoyingly `pnpm unlink` only works f
 
 ```sh
 pnpm remove @kad-products/shed
-# then reinstall to restore the published version
+pnpm unlink @kad-products/shed
 pnpm add @kad-products/shed
 ```
 
