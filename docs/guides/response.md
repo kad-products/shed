@@ -1,150 +1,180 @@
 # Response Helpers
 
-`@kad-products/shed/response` exports helpers for consistent HTTP responses and server action state. Two target JSON API routes, two target server actions, and one formats action state for form libraries.
+`@kad-products/shed/response` exports helpers for consistent HTTP responses and server action state. Everything is built around `Outcome[]` — a typed list of events from a request.
 
-## `ApiResponse<T>`
+## Types
 
-The response body type for JSON API routes. A discriminated union on `errors`:
+### `Outcome`
+
+An outcome describes a single event from a request, usually an error or warning:
 
 ```ts
-type ApiResponse<T> = { data: T; errors?: never } | { data?: never; errors: string[] | Record<string, string[]> };
+type Outcome = {
+	severity: 'error' | 'warn';
+	message: string;
+	field?: string;      // Dot-joined path ('username', 'address.street') — absent for form-level outcomes
+	code?: string;       // Machine-readable code ('VALIDATION', 'ACCESS_DENIED', 'STEP_ERROR', 'INTERNAL_ERROR')
+	retryable?: boolean;
+	recovering?: boolean;
+	diagnostics?: Record<string, unknown>; // Dev-only debug info (not in message)
+};
 ```
 
-Success responses carry `data`. Error responses carry `errors` — a `string[]` for generic errors or a `Record<string, string[]>` for field-level validation errors keyed by field name.
+### `ActionState<T>`
 
-Narrow on `errors` to get TypeScript to narrow the type:
+The return type for server actions. A discriminated union on the presence of `data`:
 
 ```ts
-const body = await res.json() as ApiResponse<Post>;
+type ActionState<T> = { data: T; outcomes?: Outcome[] } | { outcomes: Outcome[] };
+```
 
-if (!body.errors) {
-	return body.data; // Post
+Narrow by `'data' in result`:
+
+```ts
+const result = await savePost(input);
+
+if (!('data' in result)) {
+	// result.outcomes: Outcome[]
+	return;
 }
-// body.errors: string[] | Record<string, string[]>
+// result.data: T (TypeScript narrows here)
 ```
 
-If you just need all messages regardless of shape, flatten them:
+Outcomes are optional on the success branch: a clean success returns `{ data }` with no outcomes.
+
+## `outcomesFromError`
 
 ```ts
-function getErrorMessages(errors: string[] | Record<string, string[]>): string[] {
-	return Array.isArray(errors) ? errors : Object.values(errors).flat();
-}
+outcomesFromError(err: unknown, fallbackMessage: string, verboseErrors: boolean): Outcome[]
 ```
 
-For field-level validation errors (from Zod), the keys are dot-joined field paths — `'color'`, `'address.street'` — and the special key `'_form'` holds errors that have no path.
+Converts a caught error to an `Outcome[]`. Used internally by `actionFailure` and `apiFailure`, but exported for custom handlers.
 
-## `ActionState<T>`
+| Error type                          | `message`                       | `code`             | Notes                                                                 |
+| ----------------------------------- | ------------------------------- | ------------------ | --------------------------------------------------------------------- |
+| Zod-like (has `issues`)             | Issue message                   | `'VALIDATION'`     | One outcome per issue; `field` set from `issue.path`                  |
+| `AccessError`                       | `err.message`                   | `'ACCESS_DENIED'`  | —                                                                     |
+| `StepError`                         | `devMessage` or `publicMessage` | `'STEP_ERROR'`     | `verboseErrors` selects which message; `retryable` forwarded          |
+| `RepositoryError` with `code < 500` | `err.message`                   | error name         | —                                                                     |
+| Other / `RepositoryError >= 500`    | `fallbackMessage`               | `'INTERNAL_ERROR'` | When `verboseErrors` is true, `diagnostics` carries `{ type, chain }` |
 
-The shared return type for all action helpers. A discriminated union that the form layer can inspect:
-
-```ts
-type ActionState<T> =
-	| { success: true; code: number; data: T }
-	| { success: false; code: number; errors: Record<string, string[]> };
-```
-
-`errors` is a map of field names to arrays of messages. The special key `_form` is used for non-field errors that apply to the form as a whole.
+For the `INTERNAL_ERROR` case, `message` is always `fallbackMessage` regardless of `verboseErrors` — the actual error detail goes into `diagnostics.chain`, not the message. This keeps displayed messages stable while preserving debug information for tooling.
 
 ## API helpers
 
-These return a `Response` and are for use in HTTP route handlers.
+These return a `Response` and are for use in HTTP route handlers. The JSON body is `{ data }`, `{ data, outcomes }`, or `{ outcomes }`.
 
-### `apiSuccessResponse`
-
-```ts
-apiSuccessResponse<T>(data: T, status = 200): Response
-```
-
-Returns `{ data }`:
+### `apiSuccess`
 
 ```ts
-import { apiSuccessResponse } from '@kad-products/shed/response';
-
-return apiSuccessResponse(post);        // 200
-return apiSuccessResponse(post, 201);   // 201 Created
+apiSuccess<T>(data: T, status = 200): Response
 ```
-
-### `apiErrorResponse`
 
 ```ts
-apiErrorResponse(err: unknown, fallbackMessage: string, verboseErrors: boolean): Response
+import { apiSuccess } from '@kad-products/shed/response';
+
+return apiSuccess(post);       // 200
+return apiSuccess(post, 201);  // 201 Created
 ```
 
-Converts a caught error to a `Response`. Typed errors are surfaced directly; everything else is masked behind `fallbackMessage` unless `verboseErrors` is true.
+### `apiPartial`
 
-| Error type                           | `verboseErrors` | Status     | `errors`                                       |
-| ------------------------------------ | --------------- | ---------- | ---------------------------------------------- |
-| Zod-like (has `issues`)              | either          | 400        | `Record<string, string[]>` keyed by field path |
-| `AccessError`                        | either          | `err.code` | `[err.message]`                                |
-| `RepositoryError` with `code < 500`  | either          | `err.code` | `[err.message]`                                |
-| `RepositoryError` with `code >= 500` | `false`         | 500        | `[fallbackMessage]`                            |
-| `RepositoryError` with `code >= 500` | `true`          | 500        | full cause chain                               |
-| Other `Error`                        | `false`         | 500        | `[fallbackMessage]`                            |
-| Other `Error`                        | `true`          | 500        | full cause chain                               |
+```ts
+apiPartial<T>(data: T, outcomes: Outcome[], status = 200): Response
+```
 
-"Full cause chain" means `[err.message, cause.message, ...]` — all messages from the error and its cause chain flattened into the array.
+For responses that partially succeeded with warnings the caller should know about:
 
-Pass `verboseErrors` based on your environment — `import.meta.env.DEV` is a typical choice. Rather than threading it through every call site, wrap it once at the application layer:
+```ts
+return apiPartial(post, [{ severity: 'warn', message: 'Draft saved, publish pending approval' }]);
+```
+
+### `apiFailure`
+
+```ts
+apiFailure(err: unknown, fallbackMessage: string, verboseErrors: boolean): Response
+```
+
+Converts a caught error to an error `Response`. Delegates to `outcomesFromError` for the outcome list and sets the HTTP status automatically (400 for Zod/access errors, `StepError.code` for step errors, 500 otherwise).
+
+```ts
+import { apiFailure } from '@kad-products/shed/response';
+
+try {
+	// ...
+} catch (err) {
+	return apiFailure(err, 'Failed to save post', isDev);
+}
+```
+
+Wrap at the application layer to avoid threading `isDev` everywhere:
 
 ```ts
 // src/api/utils.ts
-import { apiErrorResponse as _apiErrorResponse } from '@kad-products/shed/response';
+import { apiFailure as _apiFailure } from '@kad-products/shed/response';
 
-export function apiErrorResponse(err: unknown, fallbackMessage = 'An error occurred'): Response {
-	return _apiErrorResponse(err, fallbackMessage, import.meta.env.DEV);
+export function apiFailure(err: unknown, fallbackMessage = 'An error occurred'): Response {
+	return _apiFailure(err, fallbackMessage, import.meta.env.DEV);
 }
 ```
 
 ## Action helpers
 
-These return `ActionState<T>` and are for use in server actions where the form layer expects structured error state.
+These return `ActionState<T>` and are for use in server actions.
 
-### `actionSuccessResponse`
+### `actionSuccess`
 
 ```ts
-actionSuccessResponse<T>(data: T, status = 200): ActionState<T>
+actionSuccess<T>(data: T): ActionState<T>
 ```
 
 ```ts
-import { actionSuccessResponse } from '@kad-products/shed/response';
+import { actionSuccess } from '@kad-products/shed/response';
 
-return actionSuccessResponse(result);
+return actionSuccess(result);
 ```
 
-### `actionValidationError`
+### `actionPartial`
 
 ```ts
-actionValidationError<T>(errors: Record<string, string[]>, status = 400): ActionState<T>
+actionPartial<T>(data: T, outcomes: Outcome[]): ActionState<T>
 ```
 
-For Zod or other field-level validation failures. The error map is passed through directly — validation errors are user-caused and always safe to display, so there is no `verboseErrors` parameter here.
+For actions that succeeded with non-fatal warnings:
 
 ```ts
-import { actionValidationError } from '@kad-products/shed/response';
-
-const result = schema.safeParse(input);
-if (!result.success) {
-	return actionValidationError(result.error.flatten().fieldErrors);
-}
+return actionPartial(result, [{ severity: 'warn', message: 'Some items were skipped' }]);
 ```
 
-### `actionErrorResponse`
+### `actionFailure`
+
+Two overloads:
 
 ```ts
-actionErrorResponse<T>(err: unknown, fallbackMessage: string, verboseErrors: boolean): ActionState<T>
+// Pass outcomes directly
+actionFailure<T>(outcomes: Outcome[]): ActionState<T>
+
+// Convert a caught error
+actionFailure<T>(err: unknown, fallbackMessage: string, verboseErrors: boolean): ActionState<T>
 ```
 
-For unexpected errors caught in action handlers. Follows the same `verboseErrors` logic as `apiErrorResponse`, but puts the message(s) into `errors._form`. When verbose, the full cause chain is spread across `_form` as individual entries rather than joined into one string — the UI can then render them however it needs.
+Use the first overload when you are constructing the failure yourself — known field errors, access denials, etc. Use the second in `catch` blocks:
 
 ```ts
-import { actionErrorResponse } from '@kad-products/shed/response';
+import { actionFailure } from '@kad-products/shed/response';
 
+// Known field error
+return actionFailure([{ severity: 'error', message: 'Username is already taken', field: 'username' }]);
+
+// Caught error — Zod, StepError, AccessError, and plain Error all handled
 try {
 	// ...
 } catch (err) {
-	return actionErrorResponse(err, 'Failed to save changes', import.meta.env.DEV);
+	return actionFailure(err, 'Failed to save post', isDev);
 }
 ```
+
+Zod parse errors passed to the second overload produce one outcome per issue with `field` set, the same as `outcomesFromError`. There is no separate validation-error helper.
 
 ## `toFormErrors`
 
@@ -152,7 +182,7 @@ try {
 toFormErrors<T>(state: ActionState<T>): { form?: string; fields: Record<string, string> } | undefined
 ```
 
-Converts an `ActionState` into the shape TanStack Form expects from an `onSubmitAsync` validator. Returns `undefined` on success (no errors to set), or an object with `form` for form-level errors and `fields` for field-level errors. Multiple messages per field are joined with `', '`.
+Converts an `ActionState` into the shape TanStack Form expects from an `onSubmitAsync` validator. Returns `undefined` when `'data' in state` (no errors to surface). Otherwise filters to `severity === 'error'` outcomes and returns `form` for form-level errors and `fields` for field-level errors. Multiple messages per field are joined with `', '`.
 
 ```ts
 import { toFormErrors } from '@kad-products/shed/response';
@@ -168,3 +198,5 @@ const form = useAppForm({
 ```
 
 This routes server errors through TanStack Form's internal error state, so field errors appear alongside client-side validation errors in `<FieldError />` components, and form-level errors are available via `form.state.errorMap.onSubmit.form`.
+
+`warn`-severity outcomes are ignored by `toFormErrors` — they do not surface as form errors. Use them for informational callouts that don't block submission.
