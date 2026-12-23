@@ -1,8 +1,10 @@
 import { DurableObject } from 'cloudflare:workers';
 import type { BrowserSessionEnv, Session } from './types';
 
+type AnySession = Session<Record<string, unknown>>;
+
 export class BrowserSessionDurableObject extends DurableObject {
-	private session: Session | undefined = undefined;
+	private session: AnySession | undefined = undefined;
 	constructor(state: DurableObjectState, env: Cloudflare.Env) {
 		super(state, env);
 		this.session = undefined;
@@ -17,15 +19,15 @@ export class BrowserSessionDurableObject extends DurableObject {
 		return Date.now();
 	}
 
-	async getSession(): Promise<Session> {
+	async getSession(): Promise<AnySession> {
 		if (this.session) {
 			// Update lastAccessedAt even for cached sessions
 			this.session.lastAccessedAt = this.now();
-			await this.ctx.storage.put<Session>('session', this.session);
+			await this.ctx.storage.put<AnySession>('session', this.session);
 			return this.session;
 		}
 
-		const session = await this.ctx.storage.get<Session>('session');
+		const session = await this.ctx.storage.get<AnySession>('session');
 
 		if (!session) {
 			throw new Error(`Invalid session`);
@@ -37,25 +39,25 @@ export class BrowserSessionDurableObject extends DurableObject {
 
 		// Update lastAccessedAt on read
 		session.lastAccessedAt = this.now();
-		await this.ctx.storage.put<Session>('session', session);
+		await this.ctx.storage.put<AnySession>('session', session);
 		this.session = session;
 		return session;
 	}
 
-	async saveSession(unsignedSessionId: string, sessionData: Partial<Session>): Promise<Session> {
+	async saveSession(unsignedSessionId: string, sessionData: Partial<AnySession>): Promise<AnySession> {
 		const now = this.now();
-		const updatedSession: Session = {
+		const updatedSession: AnySession = {
 			sessionId: unsignedSessionId,
 			...sessionData,
 			lastAccessedAt: now,
 		};
-		await this.ctx.storage.put<Session>('session', updatedSession);
+		await this.ctx.storage.put<AnySession>('session', updatedSession);
 		this.session = updatedSession;
 		return updatedSession;
 	}
 
-	async revokeSession(): Promise<Session | undefined> {
-		const toBeRevokedSession = await this.ctx.storage.get<Session>('session');
+	async revokeSession(): Promise<AnySession | undefined> {
+		const toBeRevokedSession = await this.ctx.storage.get<AnySession>('session');
 		await this.ctx.storage.delete('session');
 		this.session = undefined;
 		return toBeRevokedSession;
