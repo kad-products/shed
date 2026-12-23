@@ -7,8 +7,8 @@ export interface BrowserSessionEnv {
 	SESSION_TIMEOUT_SECONDS: number;
 }
 
-export type Session = {
+export type Session<TExtra extends Record<string, unknown> = Record<never, never>> = {
 	sessionId: string;
 	userId?: string | null;
 	lastAccessedAt: number;
-};
+} & TExtra;
