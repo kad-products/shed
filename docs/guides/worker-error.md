@@ -18,11 +18,11 @@ export default defineApp(routes, { error: handlePageError });
 
 It branches on the type of request and error:
 
-| Condition                             | Result                                               |
-| ------------------------------------- | ---------------------------------------------------- |
-| `error instanceof Response`           | Returns the Response (redirects are control flow)    |
-| Action request (`__rsc_action_id`)    | Returns a JSON `ActionState` with `errors._form`     |
-| Page request                          | Renders `<RootErrorHandler error={error} />`         |
+| Condition                          | Result                                            |
+| ---------------------------------- | ------------------------------------------------- |
+| `error instanceof Response`        | Returns the Response (redirects are control flow) |
+| Action request (`__rsc_action_id`) | Returns a JSON `ActionState` with `errors._form`  |
+| Page request                       | Renders `<RootErrorHandler error={error} />`      |
 
 For action requests, `AccessError` codes are surfaced directly. All other errors return 500 with `error.message`.
 
