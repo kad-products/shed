@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/kad-products/shed/compare/v1.1.1...v1.2.0) (2026-12-23)
+
+### Features
+
+* browser sessions now generic typed ([327ce64](https://github.com/kad-products/shed/commit/327ce6485a0c333c083f6ef469ae55f49197e257))
+
 ## [1.1.1](https://github.com/kad-products/shed/compare/v1.1.0...v1.1.1) (2026-12-22)
 
 ### Bug Fixes
