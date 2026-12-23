@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/kad-products/shed/compare/v1.2.0...v1.3.0) (2026-12-23)
+
+### Features
+
+* move to the outcome-based response pattern ([4147cff](https://github.com/kad-products/shed/commit/4147cfffa21c11be2187b66285993a20d3450c69))
+
 ## [1.2.0](https://github.com/kad-products/shed/compare/v1.1.1...v1.2.0) (2026-12-23)
 
 ### Features
