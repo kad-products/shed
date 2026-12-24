@@ -1,3 +1,4 @@
+import { constantCase } from 'change-case';
 import { AccessError, RepositoryError, StepError } from '../errors';
 
 export type Outcome = {
@@ -55,7 +56,7 @@ export function outcomesFromError(err: unknown, fallbackMessage: string, verbose
 		];
 	}
 	if (err instanceof RepositoryError && err.code < 500) {
-		return [{ severity: 'error', message: err.message, code: err.name.toUpperCase() }];
+		return [{ severity: 'error', message: err.message, code: constantCase(err.name) }];
 	}
 
 	const outcome: Outcome = {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AccessError } from '../../errors/access-error';
-import { InvalidUUIDError, NoRecordFoundError, TooManyRecordsFoundError } from '../../errors/repository-error';
+import { NoRecordFoundError, TooManyRecordsFoundError } from '../../errors/repository-error';
 import { StepError } from '../../errors/step-error';
 import {
 	actionFailure,
@@ -198,7 +198,7 @@ describe('outcomesFromError', () => {
 
 	it('converts RepositoryError < 500 using its name as code', () => {
 		const outcomes = outcomesFromError(new NoRecordFoundError('Post'), 'fallback', false);
-		expect(outcomes[0].code).toBe('NORECORDFOUNDERROR');
+		expect(outcomes[0].code).toBe('NO_RECORD_FOUND_ERROR');
 		expect(outcomes[0].message).toBe('Post not found');
 	});
 
