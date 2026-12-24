@@ -1,3 +1,9 @@
+## [1.3.1](https://github.com/kad-products/shed/compare/v1.3.0...v1.3.1) (2026-12-24)
+
+### Bug Fixes
+
+* constant case for outcome error codes ([8e67d75](https://github.com/kad-products/shed/commit/8e67d75c244638cc24bfff938457971d52ad09eb))
+
 ## [1.3.0](https://github.com/kad-products/shed/compare/v1.2.0...v1.3.0) (2026-12-23)
 
 ### Features
